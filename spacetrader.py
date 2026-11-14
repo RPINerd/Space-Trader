@@ -72,10 +72,6 @@ class SpaceTrader(tk.Tk):
         self.resources = GAME_ROOT / "assets/resources/"
         self.fonts = GAME_ROOT / "assets/fonts/"
         self.data = GAME_ROOT / "data"
-        FontManager.load_font(self.fonts / "PalmPilot.ttf")
-        FontManager.load_font(self.fonts / "PalmPilotBold.ttf")
-        FontManager.load_font(self.fonts / "PalmPilotLarge.ttf")
-        FontManager.load_font(self.fonts / "PalmPilotLargeBold.ttf")
 
     @staticmethod
     def _build_styles() -> None:
@@ -91,9 +87,12 @@ class SpaceTrader(tk.Tk):
         s.configure("TButton", background=c.BKG_HEX, font=("Palm Pilot", normal_fontsize))
         s.configure("TLabel", background=c.BKG_HEX, font=("Palm Pilot", normal_fontsize))
         s.configure(
-            "Title.TLabel", background=c.FRG_HEX, foreground=c.BKG_HEX, font=("Palm Pilot Bold", title_fontsize)
+            "Title.TLabel",
+            background=c.FRG_HEX,
+            foreground=c.BKG_HEX,
+            font=("Palm Pilot", title_fontsize, "bold"),
         )
-        s.configure("Heading.TLabel", background=c.BKG_HEX, font=("Palm Pilot Bold", normal_fontsize))
+        s.configure("Heading.TLabel", background=c.BKG_HEX, font=("Palm Pilot", normal_fontsize, "bold"))
 
     def _build_menu(self) -> None:
         """Build the application menu bar and connect available actions."""
@@ -215,6 +214,7 @@ def splash() -> tuple[int, int]:
 def main() -> None:
     """Show the splash screen and start the game"""
     setup_logging()
+    FontManager.load_fonts(GAME_ROOT / "assets" / "fonts")
     screen_x, screen_y = splash()
     window = SpaceTrader(screen_x, screen_y)
     window.mainloop()

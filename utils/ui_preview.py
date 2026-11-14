@@ -20,18 +20,15 @@ from src.utils import FontManager
 
 def main(state: str) -> None:
     """Load a single UI state for previewing purposes"""
+    fonts = Path(__file__).parent / "assets" / "fonts"
+    FontManager.load_fonts(fonts)
+
     preview = tk.Tk()
     preview.title("Space Trader")
     preview.minsize(str(160 * c.SCALAR), str(160 * c.SCALAR))
     preview.geometry(f"{160 * c.SCALAR!s}x{160 * c.SCALAR!s}")
     preview.resizable(False, False)
     preview.configure(bg=c.BKG_HEX)
-
-    fonts = Path(__file__).parent / "assets" / "fonts"
-    FontManager.load_font(fonts / "PalmPilot.ttf")
-    FontManager.load_font(fonts / "PalmPilotBold.ttf")
-    FontManager.load_font(fonts / "PalmPilotLarge.ttf")
-    FontManager.load_font(fonts / "PalmPilotLargeBold.ttf")
 
     try:
         screen_class = SCREENS[state]["class"]
